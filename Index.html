@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rekap Lagu &amp; Chord Jim — Studio Edition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #090d16;
+      --bg-elev: #0f172a;
+      --surface: rgba(15, 23, 42, 0.78);
+      --surface-solid: #111827;
+      --surface-hover: rgba(30, 41, 59, 0.72);
+      --border: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(148, 163, 184, 0.26);
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --accent-glow: rgba(56, 189, 248, 0.22);
+      --emerald: #34d399;
+      --emerald-bg: rgba(16, 185, 129, 0.14);
+      --emerald-border: rgba(52, 211, 153, 0.3);
+      --amber: #fbbf24;
+      --amber-bg: rgba(245, 158, 11, 0.14);
+      --rose: #fb7185;
+      --rose-bg: rgba(244, 63, 94, 0.14);
+      --rose-border: rgba(251, 113, 133, 0.32);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-card: 0 12px 32px -12px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+
+    body.light {
+      --bg: #f4f7fb;
+      --bg-elev: #ffffff;
+      --surface: rgba(255, 255, 255, 0.88);
+      --surface-solid: #ffffff;
+      --surface-hover: #f1f5f9;
+      --border: rgba(15, 23, 42, 0.09);
+      --border-strong: rgba(15, 23, 42, 0.18);
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-dim: #64748b;
+      --accent: #0284c7;
+      --accent-2: #4f46e5;
+      --accent-glow: rgba(2, 132, 199, 0.14);
+      --emerald: #059669;
+      --emerald-bg: rgba(16, 185, 129, 0.12);
+      --emerald-border: rgba(5, 150, 105, 0.25);
+      --amber: #d97706;
+      --amber-bg: rgba(245, 158, 11, 0.12);
+      --rose: #e11d48;
+      --rose-bg: rgba(225, 29, 72, 0.11);
+      --rose-border: rgba(225, 29, 72, 0.26);
+      --shadow-card: 0 10px 28px -12px rgba(15, 23, 42, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      position: relative;
+      overflow-x: hidden;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    /* Subtle ambient studio glow */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(900px 520px at 12% -8%, rgba(56, 189, 248, 0.16), transparent 60%),
+        radial-gradient(760px 480px at 92% 4%, rgba(129, 140, 248, 0.15), transparent 60%),
+        radial-gradient(640px 420px at 50% 105%, rgba(52, 211, 153, 0.08), transparent 65%);
+    }
+
+    body.light .ambient-bg {
+      background:
+        radial-gradient(900px 520px at 12% -8%, rgba(2, 132, 199, 0.1), transparent 60%),
+        radial-gradient(760px 480px at 92% 4%, rgba(79, 70, 229, 0.08), transparent 60%);
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .brand-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .brand-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+    }
+
+    h1 {
+      font-size: clamp(1.75rem, 3.2vw, 2.45rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      background: linear-gradient(135deg, var(--text) 20%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      margin-top: 6px;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    .actions-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px -6px var(--accent-glow);
+    }
+
+    /* Hero Progress Banner */
+    .hero-banner {
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 20px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px 28px;
+      align-items: center;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-top: 10px;
+    }
+
+    .hero-meta strong {
+      color: var(--text);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .hero-bar-track {
+      height: 11px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.16);
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .hero-bar-fill {
+      height: 100%;
+      width: 92.6%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--emerald), var(--accent), var(--accent-2));
+      box-shadow: 0 0 18px rgba(52, 211, 153, 0.45);
+      transition: width 0.6s ease;
+    }
+
+    .hero-pct {
+      text-align: right;
+    }
+
+    .hero-pct-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--emerald);
+      line-height: 1;
+    }
+
+    .hero-pct-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* KPI Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+
+    .kpi-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+    }
+
+    .kpi-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--kpi-color, var(--accent));
+      opacity: 0.85;
+    }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .kpi-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--kpi-color, var(--text));
+      line-height: 1.1;
+    }
+
+    .kpi-sub {
+      font-size: 0.75rem;
+      color: var(--text-dim);
+      margin-top: 6px;
+    }
+
+    /* Navigation Tabs */
+    .tabs-bar {
+      display: flex;
+      gap: 6px;
+      padding: 6px;
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 16px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .tabs-bar::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.87rem;
+      font-weight: 600;
+      padding: 9px 15px;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.16s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+      background: var(--surface-hover);
+    }
+
+    .tab-btn.active {
+      color: #0b1120;
+      background: linear-gradient(135deg, var(--accent), #7dd3fc);
+      box-shadow: 0 6px 18px -6px var(--accent-glow);
+    }
+
+    body.light .tab-btn.active {
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    }
+
+    .tab-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.18);
+      color: inherit;
+    }
+
+    .tab-btn.active .tab-pill {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    /* Panel */
+    .panel {
+      display: none;
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .panel.active {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(2, 6, 23, 0.28);
+      align-items: center;
+    }
+
+    body.light .toolbar {
+      background: rgba(248, 250, 252, 0.85);
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-dim);
+      font-size: 0.9rem;
+      pointer-events: none;
+    }
+
+    .toolbar input[type="search"] {
+      width: 100%;
+      padding: 9px 12px 9px 36px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elev);
+      color: var(--text);
+      font-size: 0.88rem;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .toolbar select {
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elev);
+      color: var(--text);
+      font-size: 0.86rem;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .toolbar input:focus, .toolbar select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+
+    .count-info {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-left: auto;
+    }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      max-height: 68vh;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.89rem;
+    }
+
+    thead th {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: var(--surface-solid);
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 12px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-strong);
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    tbody tr {
+      transition: background 0.14s ease;
+    }
+
+    tbody tr:hover {
+      background: var(--surface-hover);
+    }
+
+    tfoot td {
+      padding: 13px 16px;
+      background: rgba(56, 189, 248, 0.08);
+      border-top: 1px solid var(--border-strong);
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .num { text-align: right; font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+    .center { text-align: center; }
+    .mono-id { font-family: 'JetBrains Mono', monospace; color: var(--text-dim); font-size: 0.8rem; }
+
+    .artist-btn {
+      appearance: none;
+      border: none;
+      background: none;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-align: left;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .artist-btn:hover {
+      color: var(--accent);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .badge.ok {
+      background: var(--emerald-bg);
+      color: var(--emerald);
+      border: 1px solid var(--emerald-border);
+    }
+
+    .badge.miss {
+      background: var(--rose-bg);
+      color: var(--rose);
+      border: 1px solid var(--rose-border);
+    }
+
+    .badge.warn {
+      background: var(--amber-bg);
+      color: var(--amber);
+    }
+
+    .link-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .link-pill:hover {
+      background: var(--accent);
+      color: #06101d;
+    }
+
+    .muted { color: var(--text-dim); font-size: 0.8rem; }
+    .note-miss { color: var(--rose); font-size: 0.82rem; font-weight: 500; }
+
+    .prog-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 145px;
+    }
+
+    .prog-track {
+      flex: 1;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.18);
+      overflow: hidden;
+    }
+
+    .prog-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--emerald), #6ee7b7);
+    }
+
+    .prog-fill.partial {
+      background: linear-gradient(90deg, var(--amber), var(--rose));
+    }
+
+    .prog-pct {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 600;
+      min-width: 46px;
+      text-align: right;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 44px 20px;
+      color: var(--text-muted);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 50;
+      background: var(--surface-solid);
+      border: 1px solid var(--emerald-border);
+      color: var(--text);
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 980px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hero-banner { grid-template-columns: 1fr; }
+      .hero-pct { text-align: left; }
+    }
+
+    @media (max-width: 560px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+      .count-info { margin-left: 0; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-bg"></div>
+  <div class="container">
+    <header class="topbar">
+      <div>
+        <div class="brand-eyebrow"><span class="brand-dot"></span> Jim Archive &bull; v9</div>
+        <h1>Rekap Lagu &amp; Chord Jim</h1>
+        <p class="subtitle">28 Grup / Penyanyi &bull; 175 Lagu &bull; Belum Selesai = 0 &bull; Arsip Chord Terkurasi</p>
+      </div>
+      <div class="actions-row">
+        <button class="btn-ghost" id="btn-random-chord" type="button" title="Buka lagu acak yang punya link chord">🎲 Random Chord</button>
+        <button class="btn-ghost" id="btn-copy-summary" type="button">📋 Copy Ringkasan</button>
+        <button class="btn-ghost" id="btn-theme" type="button">☀️ Light Mode</button>
+      </div>
+    </header>
+
+    <section class="hero-banner">
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+          <span style="font-size:0.88rem;font-weight:700;">Progres Arsip Keseluruhan</span>
+          <span style="font-size:0.8rem;color:var(--text-muted);font-family:'JetBrains Mono',monospace;">162/175 lagu terarsip</span>
+        </div>
+        <div class="hero-bar-track">
+          <div class="hero-bar-fill" style="width:92.6%;"></div>
+        </div>
+        <div class="hero-meta">
+          <span>Artis 100%: <strong>21/28</strong></span>
+          <span>Link Terpasang: <strong>55/175</strong></span>
+          <span>Tidak Ketemu: <strong>13</strong></span>
+          <span>Belum Selesai: <strong>0</strong></span>
+        </div>
+      </div>
+      <div class="hero-pct">
+        <div class="hero-pct-num">92.6%</div>
+        <div class="hero-pct-label">Completion Rate</div>
+      </div>
+    </section>
+
+    <section class="kpi-grid">
+      <div class="kpi-card" style="--kpi-color: var(--accent);">
+        <div class="kpi-label">Total Lagu</div>
+        <div class="kpi-val">175</div>
+        <div class="kpi-sub">28 grup &amp; penyanyi</div>
+      </div>
+      <div class="kpi-card" style="--kpi-color: var(--emerald);">
+        <div class="kpi-label">Sudah Selesai</div>
+        <div class="kpi-val">162</div>
+        <div class="kpi-sub">Terverifikasi masuk rekap</div>
+      </div>
+      <div class="kpi-card" style="--kpi-color: var(--amber);">
+        <div class="kpi-label">Belum Selesai</div>
+        <div class="kpi-val">0</div>
+        <div class="kpi-sub">Zero backlog</div>
+      </div>
+      <div class="kpi-card" style="--kpi-color: var(--rose);">
+        <div class="kpi-label">Tidak Ketemu</div>
+        <div class="kpi-val">13</div>
+        <div class="kpi-sub">Chord &amp; lagu tidak ada</div>
+      </div>
+      <div class="kpi-card" style="--kpi-color: var(--accent-2);">
+        <div class="kpi-label">Link Terpasang</div>
+        <div class="kpi-val">55</div>
+        <div class="kpi-sub">Siap buka chord</div>
+      </div>
+    </section>
+
+    <nav class="tabs-bar" role="tablist">
+      <button class="tab-btn active" data-tab="ringkasan" role="tab">Ringkasan <span class="tab-pill">28</span></button>
+      <button class="tab-btn" data-tab="selesai" role="tab">Sudah Selesai <span class="tab-pill">162</span></button>
+      <button class="tab-btn" data-tab="belum" role="tab">Belum Selesai <span class="tab-pill">0</span></button>
+      <button class="tab-btn" data-tab="tdkketemu" role="tab">Tidak Ketemu <span class="tab-pill">13</span></button>
+      <button class="tab-btn" data-tab="daftar" role="tab">Semua Lagu <span class="tab-pill">175</span></button>
+    </nav>
+
+    <!-- Ringkasan -->
+    <section id="panel-ringkasan" class="panel active">
+      <div class="toolbar">
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input type="search" id="search-ringkasan" placeholder="Cari grup atau penyanyi..." />
+        </div>
+        <select id="filter-ringkasan-status">
+          <option value="all">Semua Artis</option>
+          <option value="complete">100% Selesai</option>
+          <option value="has-miss">Ada Tidak Ketemu</option>
+        </select>
+        <span class="count-info" id="count-ringkasan"></span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="center" style="width:64px;">#</th>
+              <th>Grup / Penyanyi</th>
+              <th class="num">Total</th>
+              <th class="num">Selesai</th>
+              <th class="num">Kurang</th>
+              <th class="num">Tdk Ketemu</th>
+              <th style="min-width:190px;">Progres</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-ringkasan"></tbody>
+          <tfoot>
+            <tr>
+              <td class="center">—</td>
+              <td>TOTAL</td>
+              <td class="num">175</td>
+              <td class="num">162</td>
+              <td class="num">0</td>
+              <td class="num">13</td>
+              <td>
+                <div class="prog-wrap">
+                  <div class="prog-track"><div class="prog-fill" style="width:92.6%;"></div></div>
+                  <span class="prog-pct">92.6%</span>
+                </div>
+              </td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
+
+    <!-- Selesai -->
+    <section id="panel-selesai" class="panel">
+      <div class="toolbar">
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input type="search" id="search-selesai" placeholder="Cari judul atau artis yang sudah selesai..." />
+        </div>
+        <select id="filter-selesai-link">
+          <option value="all">Semua Link</option>
+          <option value="has-link">Punya Link Chord</option>
+          <option value="no-link">Belum Ada Link</option>
+        </select>
+        <span class="count-info" id="count-selesai"></span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="center" style="width:64px;">#</th>
+              <th>Grup / Penyanyi</th>
+              <th>Judul Lagu</th>
+              <th class="center">Status</th>
+              <th class="center">Chord</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-selesai"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Belum Selesai -->
+    <section id="panel-belum" class="panel">
+      <div class="toolbar">
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input type="search" id="search-belum" placeholder="Cari lagu belum selesai..." />
+        </div>
+        <span class="count-info" id="count-belum"></span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="center" style="width:64px;">#</th>
+              <th>Grup / Penyanyi</th>
+              <th>Judul Lagu</th>
+              <th class="center">Status</th>
+              <th>Catatan</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-belum"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Tidak Ketemu -->
+    <section id="panel-tdkketemu" class="panel">
+      <div class="toolbar">
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input type="search" id="search-tdkketemu" placeholder="Cari lagu yang tidak ketemu..." />
+        </div>
+        <span class="count-info" id="count-tdkketemu"></span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="center" style="width:64px;">#</th>
+              <th>Grup / Penyanyi</th>
+              <th>Judul Lagu</th>
+              <th class="center">Status</th>
+              <th>Catatan</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-tdkketemu"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Semua Lagu -->
+    <section id="panel-daftar" class="panel">
+      <div class="toolbar">
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input type="search" id="search-lagu" placeholder="Cari judul lagu atau penyanyi..." />
+        </div>
+        <select id="filter-artist"><option value="all">Semua Artis</option></select>
+        <select id="filter-status">
+          <option value="all">Semua Status</option>
+          <option value="Selesai">Selesai</option>
+          <option value="Tidak Ketemu">Tidak Ketemu</option>
+        </select>
+        <span class="count-info" id="count-lagu"></span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="center" style="width:64px;">#</th>
+              <th>Grup / Penyanyi</th>
+              <th>Judul Lagu</th>
+              <th class="center">Status</th>
+              <th>Catatan</th>
+              <th class="center">Chord</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-lagu"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const ringkasanData = [{"no": 1, "artist": "Tipe-X", "total": 13, "selesai": 13, "kurang": 0, "no_chord": 0, "pct": 100.0}, {"no": 2, "artist": "Armada", "total": 10, "selesai": 10, "kurang": 0, "no_chord": 0, "pct": 100.0}, {"no": 3, "artist": "Wali", "total": 10, "selesai": 10, "kurang": 0, "no_chord": 0, "pct": 100.0}, {"no": 4, "artist": "Kangen Band", "total": 17, "selesai": 17, "kurang": 0, "no_chord": 0, "pct": 100.0}, {"no": 5, "artist": "Republik", "total": 5, "selesai": 5, "kurang": 0, "no_chord": 0, "pct": 100.0}, {"no": 6, "artist": "d'Masiv", "total": 10, "selesai": 10, "kurang": 0, "no_chord": 0, "pct": 100.0}, {"no": 7, "artist": "Geisha", "total": 5, "selesai": 5, "kurang": 0, "no_chord": 0, "pct": 100.0}, {"no": 8, "artist": "Vierra", "total": 8, "selesai": 8, "kurang": 0, "no_chord": 0, "pct": 100.0}, {"no": 9, "artist": "Last Child", "total": 8, "selesai": 8, "kurang": 0, "no_chord": 0, "pct": 100.0}, {"no": 10, "artist": "Virgoun", "total": 5, "selesai": 5, "kurang": 0, "no_chord": 0, "pct": 100.0}, {"no": 11, "artist": "Slank", "total": 17, "selesai": 17, "kurang": 0, "no_chord": 0, "pct": 100.0}, {"no": 12, "artist": "Steven & Coconuttreez", "total": 6, "selesai": 6, "kurang": 0, "no_chord": 0, "pct": 100.0}, {"no": 13, "artist": "Tony Q Rastafara", "total": 7, "selesai": 7, "kurang": 0, "no_chord": 0, "pct": 100.0}, {"no": 14, "artist": "Souljah", "total": 6, "selesai": 6, "kurang": 0, "no_chord": 0, "pct": 100.0}, {"no": 15, "artist": "Shaggydog", "total": 5, "selesai": 5, "kurang": 0, "no_chord": 0, "pct": 100.0}, {"no": 16, "artist": "Momonon", "total": 5, "selesai": 4, "kurang": 0, "no_chord": 1, "pct": 80.0}, {"no": 17, "artist": "Dhyo Haw", "total": 5, "selesai": 5, "kurang": 0, "no_chord": 0, "pct": 100.0}, {"no": 18, "artist": "Cozy Republic", "total": 3, "selesai": 2, "kurang": 0, "no_chord": 1, "pct": 66.7}, {"no": 19, "artist": "D'Jenks", "total": 3, "selesai": 0, "kurang": 0, "no_chord": 3, "pct": 0.0}, {"no": 20, "artist": "Gangstarasta", "total": 3, "selesai": 1, "kurang": 0, "no_chord": 2, "pct": 33.3}, {"no": 21, "artist": "Ras Muhamad", "total": 3, "selesai": 2, "kurang": 0, "no_chord": 1, "pct": 66.7}, {"no": 22, "artist": "Sunset", "total": 2, "selesai": 1, "kurang": 0, "no_chord": 1, "pct": 50.0}, {"no": 23, "artist": "Bob Marley & The Wailers", "total": 5, "selesai": 5, "kurang": 0, "no_chord": 0, "pct": 100.0}, {"no": 24, "artist": "UB40", "total": 3, "selesai": 3, "kurang": 0, "no_chord": 0, "pct": 100.0}, {"no": 25, "artist": "Big Mountain", "total": 1, "selesai": 1, "kurang": 0, "no_chord": 0, "pct": 100.0}, {"no": 26, "artist": "Inner Circle", "total": 2, "selesai": 2, "kurang": 0, "no_chord": 0, "pct": 100.0}, {"no": 27, "artist": "Shaggy", "total": 2, "selesai": 2, "kurang": 0, "no_chord": 0, "pct": 100.0}, {"no": 28, "artist": "Sejedewe", "total": 6, "selesai": 2, "kurang": 0, "no_chord": 4, "pct": 33.3}];
+    const laguData = [{"no": 1, "artist": "Tipe-X", "title": "Kamu Ngga Sendirian", "status": "Selesai", "note": "", "url": "https://seeinspirasi.com/chord/kunci-gitar-tipe-x-kamu-nggak-sendirian/"}, {"no": 2, "artist": "Tipe-X", "title": "Genit", "status": "Selesai", "note": "", "url": "https://seeinspirasi.com/chord/kunci-gitar-genit-tipe-x/"}, {"no": 3, "artist": "Tipe-X", "title": "Boyband", "status": "Selesai", "note": "", "url": "https://seeinspirasi.com/chord/kunci-gitar-tipe-x-boyband/"}, {"no": 4, "artist": "Tipe-X", "title": "Selamat Jalan", "status": "Selesai", "note": "", "url": "https://seeinspirasi.com/chord/kunci-gitar-tipe-x-selamat-jalan/"}, {"no": 5, "artist": "Tipe-X", "title": "Mawar Hitam", "status": "Selesai", "note": "", "url": "https://seeinspirasi.com/chord/kunci-gitar-tipe-x-mawar-hitam/"}, {"no": 6, "artist": "Tipe-X", "title": "Salam Rindu", "status": "Selesai", "note": "", "url": "https://seeinspirasi.com/chord/kunci-gitar-tipe-x-salam-rindu/"}, {"no": 7, "artist": "Tipe-X", "title": "Sakit Hati", "status": "Selesai", "note": "", "url": "https://seeinspirasi.com/chord/kunci-gitar-tipe-x-sakit-hati/"}, {"no": 8, "artist": "Tipe-X", "title": "Melati Aku Benci Kamu", "status": "Selesai", "note": "", "url": "https://seeinspirasi.com/chord/kunci-gitar-tipe-x-melati-aku-benci-kamu/"}, {"no": 9, "artist": "Tipe-X", "title": "Tanda-Tanda Patah Hati", "status": "Selesai", "note": "", "url": "https://seeinspirasi.com/chord/kunci-gitar-tipe-x-tanda-tanda-patah-hati/"}, {"no": 10, "artist": "Tipe-X", "title": "Cuma Main-Main", "status": "Selesai", "note": "", "url": "https://seeinspirasi.com/chord/kunci-gitar-tipe-x-cuma-main-main/"}, {"no": 11, "artist": "Tipe-X", "title": "Karena Cemburu", "status": "Selesai", "note": "", "url": "https://seeinspirasi.com/chord/kunci-gitar-tipe-x-karena-cemburu/"}, {"no": 12, "artist": "Tipe-X", "title": "Lagi-Lagi Sendiri", "status": "Selesai", "note": "", "url": "https://seeinspirasi.com/chord/kunci-gitar-tipe-x-lagi-lagi-sendiri/"}, {"no": 13, "artist": "Tipe-X", "title": "Pria Tampan", "status": "Selesai", "note": "", "url": "https://seeinspirasi.com/chord/kunci-gitar-tipe-x-pria-tampan/"}, {"no": 14, "artist": "Armada", "title": "Asal Kau Bahagia", "status": "Selesai", "note": "", "url": "https://seeinspirasi.com/chord/kunci-gitar-armada-asal-kau-bahagia/"}, {"no": 15, "artist": "Armada", "title": "Pergi Pagi Pulang Pagi", "status": "Selesai", "note": "", "url": "https://seeinspirasi.com/chord/kunci-gitar-armada-pergi-pagi-pulang-pagi/"}, {"no": 16, "artist": "Armada", "title": "Harusnya Aku", "status": "Selesai", "note": "", "url": "https://seeinspirasi.com/chord/kunci-gitar-armada-harusnya-aku/"}, {"no": 17, "artist": "Armada", "title": "Buka Hatimu", "status": "Selesai", "note": "", "url": "https://seeinspirasi.com/chord/kunci-gitar-armada-buka-hatimu/"}, {"no": 18, "artist": "Armada", "title": "Pemilik Hati", "status": "Selesai", "note": "", "url": "https://seeinspirasi.com/chord/kunci-gitar-armada-pemilik-hati/"}, {"no": 19, "artist": "Armada", "title": "Bebaskan Diriku", "status": "Selesai", "note": "", "url": "https://seeinspirasi.com/chord/kunci-gitar-armada-bebaskan-diriku/"}, {"no": 20, "artist": "Armada", "title": "Mau Dibawa Kemana", "status": "Selesai", "note": "", "url": "https://seeinspirasi.com/chord/kunci-gitar-armada-mau-dibawa-kemana/"}, {"no": 21, "artist": "Armada", "title": "Hargai Aku", "status": "Selesai", "note": "", "url": "https://seeinspirasi.com/chord/kunci-gitar-armada-hargai-aku/"}, {"no": 22, "artist": "Armada", "title": "Mabuk Cinta", "status": "Selesai", "note": "", "url": "https://seeinspirasi.com/chord/kunci-gitar-armada-mabuk-cinta/"}, {"no": 23, "artist": "Armada", "title": "Katakan Sejujurnya", "status": "Selesai", "note": "", "url": "https://seeinspirasi.com/chord/kunci-gitar-armada-katakan-sejujurnya/"}, {"no": 24, "artist": "Wali", "title": "Baik-Baik Sayang", "status": "Selesai", "note": "", "url": "https://seeinspirasi.com/chord/kunci-gitar-wali-baik-baik-sayang/"}, {"no": 25, "artist": "Wali", "title": "Cari Jodoh", "status": "Selesai", "note": "", "url": "https://seeinspirasi.com/chord/kunci-gitar-wali-cari-jodoh/"}, {"no": 26, "artist": "Wali", "title": "Yank", "status": "Selesai", "note": "", "url": "https://seeinspirasi.com/chord/kunci-gitar-wali-yank/"}, {"no": 27, "artist": "Wali", "title": "Nenekku Pahlawanku", "status": "Selesai", "note": "", "url": "https://seeinspirasi.com/chord/kunci-gitar-wali-nenekku-pahlawanku/"}, {"no": 28, "artist": "Wali", "title": "Doaku Untukmu Sayang", "status": "Selesai", "note": "", "url": "https://seeinspirasi.com/chord/kunci-gitar-wali-doaku-untukmu-sayang/"}, {"no": 29, "artist": "Wali", "title": "Si Udin Bertanya", "status": "Selesai", "note": "", "url": "https://seeinspirasi.com/chord/kunci-gitar-wali-si-udin-bertanya/"}, {"no": 30, "artist": "Wali", "title": "Dik", "status": "Selesai", "note": "", "url": "https://seeinspirasi.com/chord/kunci-gitar-wali-dik/"}, {"no": 31, "artist": "Wali", "title": "Aku Bukan Bang Toyib", "status": "Selesai", "note": "", "url": "https://seeinspirasi.com/chord/kunci-gitar-wali-aku-bukan-bang-toyib/"}, {"no": 32, "artist": "Wali", "title": "Emang Dasar", "status": "Selesai", "note": "", "url": "https://seeinspirasi.com/chord/kunci-gitar-wali-emang-dasar/"}, {"no": 33, "artist": "Wali", "title": "Harga Diriku", "status": "Selesai", "note": "", "url": "https://seeinspirasi.com/chord/kunci-gitar-wali-harga-diriku/"}, {"no": 34, "artist": "Kangen Band", "title": "Tentang Aku, Kau dan Dia", "status": "Selesai", "note": "", "url": "https://seeinspirasi.com/chord/kunci-gitar-kangen-band-tentang-aku-kau-dan-dia/"}, {"no": 35, "artist": "Kangen Band", "title": "Yolanda", "status": "Selesai", "note": "", "url": "https://seeinspirasi.com/chord/kunci-gitar-kangen-band-yolanda/"}, {"no": 36, "artist": "Kangen Band", "title": "Terbang Bersamaku", "status": "Selesai", "note": "", "url": "https://seeinspirasi.com/chord/kunci-gitar-kangen-band-terbang-bersamaku/"}, {"no": 37, "artist": "Kangen Band", "title": "Pujaan Hati", "status": "Selesai", "note": "", "url": "https://seeinspirasi.com/chord/kunci-gitar-kangen-band-pujaan-hati/"}, {"no": 38, "artist": "Kangen Band", "title": "Doy", "status": "Selesai", "note": "", "url": "https://seeinspirasi.com/chord/kunci-gitar-kangen-band-doy/"}, {"no": 39, "artist": "Kangen Band", "title": "Bintang 14 Hari", "status": "Selesai", "note": "", "url": "https://seeinspirasi.com/chord/kunci-gitar-kangen-band-bintang-14-hari/"}, {"no": 40, "artist": "Kangen Band", "title": "Kembali Pulang", "status": "Selesai", "note": "", "url": "https://seeinspirasi.com/chord/kunci-gitar-kangen-band-kembali-pulang/"}, {"no": 41, "artist": "Kangen Band", "title": "Cinta Sampai Mati", "status": "Selesai", "note": "", "url": "https://seeinspirasi.com/chord/kunci-gitar-kangen-band-cinta-sampai-mati/"}, {"no": 42, "artist": "Kangen Band", "title": "Selingkuh", "status": "Selesai", "note": "", "url": "https://seeinspirasi.com/chord/kunci-gitar-kangen-band-selingkuh/"}, {"no": 43, "artist": "Kangen Band", "title": "Penantian Yang Tertunda", "status": "Selesai", "note": "", "url": "https://seeinspirasi.com/chord/kunci-gitar-kangen-band-penantian-yang-tertunda/"}, {"no": 44, "artist": "Kangen Band", "title": "Jangan Bertengkar Lagi", "status": "Selesai", "note": "", "url": "https://seeinspirasi.com/chord/kunci-gitar-kangen-band-jangan-bertengkar-lagi/"}, {"no": 45, "artist": "Kangen Band", "title": "Nilailah Aku", "status": "Selesai", "note": "", "url": "https://seeinspirasi.com/chord/kunci-gitar-kangen-band-nilailah-aku/"}, {"no": 46, "artist": "Kangen Band", "title": "jika", "status": "Selesai", "note": "", "url": "https://seeinspirasi.com/chord/kunci-gitar-kangen-band-jika/"}, {"no": 47, "artist": "Kangen Band", "title": "Juminten", "status": "Selesai", "note": "", "url": "https://seeinspirasi.com/chord/kunci-gitar-kangen-band-juminten/"}, {"no": 48, "artist": "Kangen Band", "title": "Cinta Yang Sempurna", "status": "Selesai", "note": "", "url": "https://seeinspirasi.com/chord/kunci-gitar-kangen-band-cinta-yang-sempurna/"}, {"no": 49, "artist": "Kangen Band", "title": "Merayu Tuhan", "status": "Selesai", "note": "", "url": "https://seeinspirasi.com/chord/kunci-gitar-kangen-band-merayu-tuhan/"}, {"no": 50, "artist": "Kangen Band", "title": "Dinda", "status": "Selesai", "note": "", "url": "https://seeinspirasi.com/chord/kunci-gitar-kangen-band-dinda/"}, {"no": 51, "artist": "Republik", "title": "Sandiwara Cinta", "status": "Selesai", "note": "", "url": "https://seeinspirasi.com/chord/kunci-gitar-repvblik-sandiwara-cinta/"}, {"no": 52, "artist": "Republik", "title": "Selimut Tetangga", "status": "Selesai", "note": "", "url": ""}, {"no": 53, "artist": "Republik", "title": "Hanya Ingin Kau Tahu", "status": "Selesai", "note": "", "url": ""}, {"no": 54, "artist": "Republik", "title": "Aku Takut", "status": "Selesai", "note": "", "url": ""}, {"no": 55, "artist": "Republik", "title": "Tiada Guna Lagi", "status": "Selesai", "note": "", "url": ""}, {"no": 56, "artist": "d'Masiv", "title": "Cinta Ini Membunuhku", "status": "Selesai", "note": "", "url": ""}, {"no": 57, "artist": "d'Masiv", "title": "Diantara Kalian", "status": "Selesai", "note": "", "url": ""}, {"no": 58, "artist": "d'Masiv", "title": "Cinta Sampai Disini", "status": "Selesai", "note": "", "url": "https://seeinspirasi.com/chord/kunci-gitar-dmasiv-cinta-sampai-disini/"}, {"no": 59, "artist": "d'Masiv", "title": "Merindukanmu", "status": "Selesai", "note": "", "url": ""}, {"no": 60, "artist": "d'Masiv", "title": "Sudahi Perih Ini", "status": "Selesai", "note": "", "url": "https://seeinspirasi.com/chord/kunci-gitar-dmasiv-sudahi-perih-ini/"}, {"no": 61, "artist": "d'Masiv", "title": "Jangan Menyerah", "status": "Selesai", "note": "", "url": "https://seeinspirasi.com/chord/kunci-gitar-dmasiv-jangan-menyerah/"}, {"no": 62, "artist": "d'Masiv", "title": "Pergilah Kasih", "status": "Selesai", "note": "", "url": "https://seeinspirasi.com/chord/kunci-gitar-dmasiv-pergilah-kasih/"}, {"no": 63, "artist": "d'Masiv", "title": "Rindu Setengah Mati", "status": "Selesai", "note": "", "url": ""}, {"no": 64, "artist": "d'Masiv", "title": "Diam Tanpa Kata", "status": "Selesai", "note": "", "url": ""}, {"no": 65, "artist": "d'Masiv", "title": "Semakin", "status": "Selesai", "note": "", "url": ""}, {"no": 66, "artist": "Geisha", "title": "Lumpuhkan Ingatanku", "status": "Selesai", "note": "", "url": ""}, {"no": 67, "artist": "Geisha", "title": "Jika Cinta Dia", "status": "Selesai", "note": "", "url": ""}, {"no": 68, "artist": "Geisha", "title": "Cinta dan Benci", "status": "Selesai", "note": "", "url": ""}, {"no": 69, "artist": "Geisha", "title": "Selalu Salah", "status": "Selesai", "note": "", "url": ""}, {"no": 70, "artist": "Geisha", "title": "Pergi Saja", "status": "Selesai", "note": "", "url": ""}, {"no": 71, "artist": "Vierra", "title": "Rasa Ini", "status": "Selesai", "note": "", "url": ""}, {"no": 72, "artist": "Vierra", "title": "Perih", "status": "Selesai", "note": "", "url": ""}, {"no": 73, "artist": "Vierra", "title": "Dengarkan Curhatku", "status": "Selesai", "note": "", "url": ""}, {"no": 74, "artist": "Vierra", "title": "Bersamamu", "status": "Selesai", "note": "", "url": ""}, {"no": 75, "artist": "Vierra", "title": "Seandainya", "status": "Selesai", "note": "", "url": ""}, {"no": 76, "artist": "Vierra", "title": "Kesepian", "status": "Selesai", "note": "", "url": ""}, {"no": 77, "artist": "Vierra", "title": "Jadi Yang Kuinginkan", "status": "Selesai", "note": "", "url": ""}, {"no": 78, "artist": "Vierra", "title": "Terlalu Lama", "status": "Selesai", "note": "", "url": ""}, {"no": 79, "artist": "Last Child", "title": "Diary Depresiku", "status": "Selesai", "note": "", "url": ""}, {"no": 80, "artist": "Last Child", "title": "Seluruh Nafas Ini", "status": "Selesai", "note": "", "url": ""}, {"no": 81, "artist": "Last Child", "title": "Pedih", "status": "Selesai", "note": "", "url": ""}, {"no": 82, "artist": "Last Child", "title": "Tak Pernah Ternilai", "status": "Selesai", "note": "", "url": ""}, {"no": 83, "artist": "Last Child", "title": "Duka", "status": "Selesai", "note": "", "url": ""}, {"no": 84, "artist": "Last Child", "title": "Sekuat Hatimu", "status": "Selesai", "note": "", "url": ""}, {"no": 85, "artist": "Last Child", "title": "Bernafas Tanpamu", "status": "Selesai", "note": "", "url": ""}, {"no": 86, "artist": "Last Child", "title": "Percayalah", "status": "Selesai", "note": "", "url": ""}, {"no": 87, "artist": "Virgoun", "title": "Surat Cinta Untuk Starla", "status": "Selesai", "note": "", "url": ""}, {"no": 88, "artist": "Virgoun", "title": "Bukti", "status": "Selesai", "note": "", "url": ""}, {"no": 89, "artist": "Virgoun", "title": "Selamat (Selamat Tinggal)", "status": "Selesai", "note": "", "url": ""}, {"no": 90, "artist": "Virgoun", "title": "Saat Kau Telah Mengerti", "status": "Selesai", "note": "", "url": ""}, {"no": 91, "artist": "Virgoun", "title": "Orang Yang Sama", "status": "Selesai", "note": "", "url": ""}, {"no": 92, "artist": "Slank", "title": "Ku Tak Bisa", "status": "Selesai", "note": "", "url": ""}, {"no": 93, "artist": "Slank", "title": "Terlalu Manis", "status": "Selesai", "note": "", "url": ""}, {"no": 94, "artist": "Slank", "title": "Kamu Harus Pulang", "status": "Selesai", "note": "", "url": ""}, {"no": 95, "artist": "Slank", "title": "Mawar Merah", "status": "Selesai", "note": "", "url": ""}, {"no": 96, "artist": "Slank", "title": "Balikin", "status": "Selesai", "note": "", "url": ""}, {"no": 97, "artist": "Slank", "title": "Virus", "status": "Selesai", "note": "", "url": ""}, {"no": 98, "artist": "Slank", "title": "Tong Kosong", "status": "Selesai", "note": "", "url": ""}, {"no": 99, "artist": "Slank", "title": "Mars Slankers", "status": "Selesai", "note": "", "url": ""}, {"no": 100, "artist": "Slank", "title": "I Miss U But I Hate U", "status": "Selesai", "note": "", "url": ""}, {"no": 101, "artist": "Slank", "title": "Seperti Para Koruptor", "status": "Selesai", "note": "", "url": ""}, {"no": 102, "artist": "Slank", "title": "Lembah Baliem", "status": "Selesai", "note": "", "url": ""}, {"no": 103, "artist": "Slank", "title": "Orkes Sakit Hati", "status": "Selesai", "note": "", "url": ""}, {"no": 104, "artist": "Slank", "title": "Foto Dalam Dompetmu", "status": "Selesai", "note": "", "url": ""}, {"no": 105, "artist": "Slank", "title": "Jinna (Dalam Pelukan)", "status": "Selesai", "note": "", "url": ""}, {"no": 106, "artist": "Slank", "title": "Gara-Gara Kamu", "status": "Selesai", "note": "", "url": ""}, {"no": 107, "artist": "Slank", "title": "Anyer 10 Maret", "status": "Selesai", "note": "", "url": ""}, {"no": 108, "artist": "Slank", "title": "Maafkan", "status": "Selesai", "note": "", "url": ""}, {"no": 109, "artist": "Steven & Coconuttreez", "title": "Welcome to My Paradise", "status": "Selesai", "note": "", "url": ""}, {"no": 110, "artist": "Steven & Coconuttreez", "title": "Bebas Merdeka", "status": "Selesai", "note": "", "url": ""}, {"no": 111, "artist": "Steven & Coconuttreez", "title": "Lagu Santai", "status": "Selesai", "note": "", "url": ""}, {"no": 112, "artist": "Steven & Coconuttreez", "title": "Kembali", "status": "Selesai", "note": "", "url": ""}, {"no": 113, "artist": "Steven & Coconuttreez", "title": "Enggan", "status": "Selesai", "note": "", "url": ""}, {"no": 114, "artist": "Steven & Coconuttreez", "title": "Long Time No See", "status": "Selesai", "note": "", "url": ""}, {"no": 115, "artist": "Tony Q Rastafara", "title": "Don't Worry", "status": "Selesai", "note": "", "url": ""}, {"no": 116, "artist": "Tony Q Rastafara", "title": "Tertanam", "status": "Selesai", "note": "", "url": ""}, {"no": 117, "artist": "Tony Q Rastafara", "title": "Republik Sulap", "status": "Selesai", "note": "", "url": ""}, {"no": 118, "artist": "Tony Q Rastafara", "title": "Kong Kali Kong", "status": "Selesai", "note": "", "url": ""}, {"no": 119, "artist": "Tony Q Rastafara", "title": "Pesta Pantai", "status": "Selesai", "note": "", "url": ""}, {"no": 120, "artist": "Tony Q Rastafara", "title": "Rambut Gimbal", "status": "Selesai", "note": "", "url": ""}, {"no": 121, "artist": "Tony Q Rastafara", "title": "Paris Van Java", "status": "Selesai", "note": "", "url": ""}, {"no": 122, "artist": "Souljah", "title": "Tak Selalu", "status": "Selesai", "note": "", "url": ""}, {"no": 123, "artist": "Souljah", "title": "Bersamamu", "status": "Selesai", "note": "", "url": ""}, {"no": 124, "artist": "Souljah", "title": "Bilang I Love You", "status": "Selesai", "note": "", "url": ""}, {"no": 125, "artist": "Souljah", "title": "Kuingin Kau Mati Saja", "status": "Selesai", "note": "", "url": ""}, {"no": 126, "artist": "Souljah", "title": "I'm Free", "status": "Selesai", "note": "", "url": ""}, {"no": 127, "artist": "Souljah", "title": "Jatah Mantan", "status": "Selesai", "note": "", "url": ""}, {"no": 128, "artist": "Shaggydog", "title": "Di Sayidan", "status": "Selesai", "note": "", "url": ""}, {"no": 129, "artist": "Shaggydog", "title": "Kembali Berdansa", "status": "Selesai", "note": "", "url": ""}, {"no": 130, "artist": "Shaggydog", "title": "Honey", "status": "Selesai", "note": "", "url": ""}, {"no": 131, "artist": "Shaggydog", "title": "Ambilkan Gelas", "status": "Selesai", "note": "", "url": ""}, {"no": 132, "artist": "Shaggydog", "title": "Jalan-Jalan", "status": "Selesai", "note": "", "url": ""}, {"no": 133, "artist": "Momonon", "title": "Kopi Hitam", "status": "Selesai", "note": "", "url": ""}, {"no": 134, "artist": "Momonon", "title": "Si Aceng", "status": "Selesai", "note": "", "url": ""}, {"no": 135, "artist": "Momonon", "title": "Go Green", "status": "Selesai", "note": "", "url": ""}, {"no": 136, "artist": "Momonon", "title": "Bunga", "status": "Selesai", "note": "", "url": ""}, {"no": 137, "artist": "Momonon", "title": "Rambut Gimbal", "status": "Tidak Ketemu", "note": "Chord & lagu tidak ketemu", "url": ""}, {"no": 138, "artist": "Dhyo Haw", "title": "Ada Aku Disini", "status": "Selesai", "note": "", "url": ""}, {"no": 139, "artist": "Dhyo Haw", "title": "Cantik Tapi Tak Menarik", "status": "Selesai", "note": "", "url": ""}, {"no": 140, "artist": "Dhyo Haw", "title": "Lebih Baik Kau Pergi", "status": "Selesai", "note": "", "url": ""}, {"no": 141, "artist": "Dhyo Haw", "title": "Ceppu", "status": "Selesai", "note": "", "url": ""}, {"no": 142, "artist": "Dhyo Haw", "title": "Mahalnya Kepercayaan", "status": "Selesai", "note": "", "url": ""}, {"no": 143, "artist": "Cozy Republic", "title": "Hitam Putih", "status": "Selesai", "note": "", "url": ""}, {"no": 144, "artist": "Cozy Republic", "title": "Bidadari", "status": "Selesai", "note": "", "url": ""}, {"no": 145, "artist": "Cozy Republic", "title": "Makin Gila", "status": "Tidak Ketemu", "note": "Chord & lagu tidak ketemu", "url": ""}, {"no": 146, "artist": "D'Jenks", "title": "Bintang", "status": "Tidak Ketemu", "note": "Chord & lagu tidak ketemu", "url": ""}, {"no": 147, "artist": "D'Jenks", "title": "Sampaikan", "status": "Tidak Ketemu", "note": "Chord & lagu tidak ketemu", "url": ""}, {"no": 148, "artist": "D'Jenks", "title": "Bukan Pilihan", "status": "Tidak Ketemu", "note": "Chord & lagu tidak ketemu", "url": ""}, {"no": 149, "artist": "Gangstarasta", "title": "Hilang", "status": "Selesai", "note": "", "url": ""}, {"no": 150, "artist": "Gangstarasta", "title": "Mengapa", "status": "Tidak Ketemu", "note": "Chord & lagu tidak ketemu", "url": ""}, {"no": 151, "artist": "Gangstarasta", "title": "Unity", "status": "Tidak Ketemu", "note": "Chord & lagu tidak ketemu", "url": ""}, {"no": 152, "artist": "Ras Muhamad", "title": "Musik Reggae Ini", "status": "Selesai", "note": "", "url": ""}, {"no": 153, "artist": "Ras Muhamad", "title": "Lion Roar", "status": "Tidak Ketemu", "note": "Chord & lagu tidak ketemu", "url": ""}, {"no": 154, "artist": "Ras Muhamad", "title": "Salam", "status": "Selesai", "note": "", "url": ""}, {"no": 155, "artist": "Sunset", "title": "And I Hope", "status": "Selesai", "note": "", "url": ""}, {"no": 156, "artist": "Sunset", "title": "Bersama", "status": "Tidak Ketemu", "note": "Chord & lagu tidak ketemu", "url": ""}, {"no": 157, "artist": "Bob Marley & The Wailers", "title": "Three Little Birds", "status": "Selesai", "note": "", "url": ""}, {"no": 158, "artist": "Bob Marley & The Wailers", "title": "One Love", "status": "Selesai", "note": "", "url": ""}, {"no": 159, "artist": "Bob Marley & The Wailers", "title": "No Woman, No Cry", "status": "Selesai", "note": "", "url": ""}, {"no": 160, "artist": "Bob Marley & The Wailers", "title": "Redemption Song", "status": "Selesai", "note": "", "url": ""}, {"no": 161, "artist": "Bob Marley & The Wailers", "title": "Buffalo Soldier", "status": "Selesai", "note": "", "url": ""}, {"no": 162, "artist": "UB40", "title": "Red Red Wine", "status": "Selesai", "note": "", "url": ""}, {"no": 163, "artist": "UB40", "title": "(I Can't Help) Falling in Love with You", "status": "Selesai", "note": "", "url": ""}, {"no": 164, "artist": "UB40", "title": "Kingston Town", "status": "Selesai", "note": "", "url": ""}, {"no": 165, "artist": "Big Mountain", "title": "Baby, I Love Your Way", "status": "Selesai", "note": "", "url": ""}, {"no": 166, "artist": "Inner Circle", "title": "Sweat (A La La La La Long)", "status": "Selesai", "note": "", "url": ""}, {"no": 167, "artist": "Inner Circle", "title": "Bad Boys", "status": "Selesai", "note": "", "url": ""}, {"no": 168, "artist": "Shaggy", "title": "It Wasn't Me", "status": "Selesai", "note": "", "url": ""}, {"no": 169, "artist": "Shaggy", "title": "Angel", "status": "Selesai", "note": "", "url": ""}, {"no": 170, "artist": "Sejedewe", "title": "Cinta Di Pantai Bali", "status": "Selesai", "note": "", "url": ""}, {"no": 171, "artist": "Sejedewe", "title": "Rindu", "status": "Tidak Ketemu", "note": "Chord & lagu tidak ketemu", "url": ""}, {"no": 172, "artist": "Sejedewe", "title": "Tak Kan Pernah", "status": "Tidak Ketemu", "note": "Chord & lagu tidak ketemu", "url": ""}, {"no": 173, "artist": "Sejedewe", "title": "Jangan Bersedih", "status": "Tidak Ketemu", "note": "Chord & lagu tidak ketemu", "url": ""}, {"no": 174, "artist": "Sejedewe", "title": "Kembali", "status": "Tidak Ketemu", "note": "Chord & lagu tidak ketemu", "url": ""}, {"no": 175, "artist": "Sejedewe", "title": "Wanita Munafik", "status": "Selesai", "note": "", "url": ""}];
+    const artistsList = ["Tipe-X", "Armada", "Wali", "Kangen Band", "Republik", "d'Masiv", "Geisha", "Vierra", "Last Child", "Virgoun", "Slank", "Steven & Coconuttreez", "Tony Q Rastafara", "Souljah", "Shaggydog", "Momonon", "Dhyo Haw", "Cozy Republic", "D'Jenks", "Gangstarasta", "Ras Muhamad", "Sunset", "Bob Marley & The Wailers", "UB40", "Big Mountain", "Inner Circle", "Shaggy", "Sejedewe"];
+
+    const toastEl = document.getElementById('toast');
+    let toastTimer;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2400);
+    }
+
+    // Theme toggle
+    const btnTheme = document.getElementById('btn-theme');
+    btnTheme.addEventListener('click', () => {
+      const isLight = document.body.classList.toggle('light');
+      btnTheme.textContent = isLight ? '🌙 Dark Mode' : '☀️ Light Mode';
+    });
+
+    // Random chord
+    document.getElementById('btn-random-chord').addEventListener('click', () => {
+      const withLinks = laguData.filter(l => l.url);
+      if (!withLinks.length) return showToast('Belum ada link chord.');
+      const pick = withLinks[Math.floor(Math.random() * withLinks.length)];
+      showToast(`Membuka: ${pick.artist} — ${pick.title}`);
+      window.open(pick.url, '_blank', 'noopener,noreferrer');
+    });
+
+    // Copy summary
+    document.getElementById('btn-copy-summary').addEventListener('click', async () => {
+      const txt = `Rekap Lagu & Chord Jim (v9): 162/175 Selesai (92.6%), Belum Selesai = 0, Tidak Ketemu = 13, Link Terpasang = 55`;
+      try {
+        await navigator.clipboard.writeText(txt);
+        showToast('Ringkasan disalin ke clipboard!');
+      } catch {
+        showToast(txt);
+      }
+    });
+
+    // Tabs
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const panels = document.querySelectorAll('.panel');
+    function switchTab(name) {
+      tabBtns.forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+      panels.forEach(p => p.classList.toggle('active', p.id === 'panel-' + name));
+    }
+    tabBtns.forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+
+    // Populate artist select
+    const filterArtist = document.getElementById('filter-artist');
+    artistsList.forEach(a => {
+      const o = document.createElement('option');
+      o.value = a;
+      o.textContent = a;
+      filterArtist.appendChild(o);
+    });
+
+    // Render Ringkasan
+    const searchRingkasan = document.getElementById('search-ringkasan');
+    const filterRingkasanStatus = document.getElementById('filter-ringkasan-status');
+    function renderRingkasan() {
+      const q = searchRingkasan.value.trim().toLowerCase();
+      const st = filterRingkasanStatus.value;
+      const rows = ringkasanData.filter(r => {
+        const okQ = r.artist.toLowerCase().includes(q);
+        const okS = st === 'all' || (st === 'complete' ? r.pct === 100 : r.no_chord > 0);
+        return okQ && okS;
+      });
+      document.getElementById('count-ringkasan').textContent = `${rows.length}/${ringkasanData.length} artis`;
+      const tbody = document.getElementById('tbody-ringkasan');
+      if (!rows.length) {
+        tbody.innerHTML = '<tr><td colspan="7" class="empty-state">Tidak ada artis yang cocok.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = rows.map(r => {
+        const partial = r.pct < 100 ? 'partial' : '';
+        return `
+          <tr>
+            <td class="center mono-id">${String(r.no).padStart(2, '0')}</td>
+            <td><button class="artist-btn" type="button" data-artist="${r.artist.replace(/"/g, '&quot;')}">${r.artist} <span class="muted">→</span></button></td>
+            <td class="num">${r.total}</td>
+            <td class="num" style="color:var(--emerald);">${r.selesai}</td>
+            <td class="num">0</td>
+            <td class="num" style="color:${r.no_chord ? 'var(--rose)' : 'var(--text-dim)'};">${r.no_chord}</td>
+            <td>
+              <div class="prog-wrap">
+                <div class="prog-track"><div class="prog-fill ${partial}" style="width:${r.pct}%;"></div></div>
+                <span class="prog-pct">${r.pct.toFixed(1)}%</span>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+      tbody.querySelectorAll('.artist-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          filterArtist.value = btn.dataset.artist;
+          document.getElementById('search-lagu').value = '';
+          document.getElementById('filter-status').value = 'all';
+          renderLagu();
+          switchTab('daftar');
+        });
+      });
+    }
+
+    // Render Selesai
+    function renderSelesai() {
+      const q = document.getElementById('search-selesai').value.trim().toLowerCase();
+      const lf = document.getElementById('filter-selesai-link').value;
+      const rows = laguData.filter(l => {
+        if (l.status !== 'Selesai') return false;
+        const okQ = l.title.toLowerCase().includes(q) || l.artist.toLowerCase().includes(q);
+        const okL = lf === 'all' || (lf === 'has-link' ? !!l.url : !l.url);
+        return okQ && okL;
+      });
+      document.getElementById('count-selesai').textContent = `${rows.length} lagu`;
+      const tbody = document.getElementById('tbody-selesai');
+      if (!rows.length) {
+        tbody.innerHTML = '<tr><td colspan="5" class="empty-state">Tidak ada data yang cocok.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = rows.map((l, i) => `
+        <tr>
+          <td class="center mono-id">${i + 1}</td>
+          <td style="font-weight:600;">${l.artist}</td>
+          <td>${l.title}</td>
+          <td class="center"><span class="badge ok">Selesai</span></td>
+          <td class="center">${l.url ? `<a class="link-pill" href="${l.url}" target="_blank" rel="noopener noreferrer">Buka Chord ↗</a>` : '<span class="muted">—</span>'}</td>
+        </tr>
+      `).join('');
+    }
+
+    // Render Belum Selesai (0)
+    function renderBelum() {
+      const q = document.getElementById('search-belum').value.trim().toLowerCase();
+      const rows = laguData.filter(l => l.status === 'Belum Selesai' && (l.title.toLowerCase().includes(q) || l.artist.toLowerCase().includes(q)));
+      document.getElementById('count-belum').textContent = `0 lagu`;
+      document.getElementById('tbody-belum').innerHTML = `
+        <tr><td colspan="5" class="empty-state">
+          <div style="font-size:1.1rem;font-weight:700;color:var(--emerald);margin-bottom:4px;">0 Lagu Belum Selesai</div>
+          Semua entri yang tidak ada / tidak ketemu sudah dipisahkan ke tab <strong>Tidak Ketemu</strong>.
+        </td></tr>
+      `;
+    }
+
+    // Render Tidak Ketemu
+    function renderTdkKetemu() {
+      const q = document.getElementById('search-tdkketemu').value.trim().toLowerCase();
+      const rows = laguData.filter(l => l.status === 'Tidak Ketemu' && (l.title.toLowerCase().includes(q) || l.artist.toLowerCase().includes(q)));
+      document.getElementById('count-tdkketemu').textContent = `${rows.length} lagu`;
+      const tbody = document.getElementById('tbody-tdkketemu');
+      if (!rows.length) {
+        tbody.innerHTML = '<tr><td colspan="5" class="empty-state">Tidak ada data yang cocok.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = rows.map((l, i) => `
+        <tr>
+          <td class="center mono-id">${i + 1}</td>
+          <td style="font-weight:600;">${l.artist}</td>
+          <td>${l.title}</td>
+          <td class="center"><span class="badge miss">Tidak Ketemu</span></td>
+          <td class="note-miss">${l.note || 'Chord & lagu tidak ketemu'}</td>
+        </tr>
+      `).join('');
+    }
+
+    // Render Semua Lagu
+    function renderLagu() {
+      const q = document.getElementById('search-lagu').value.trim().toLowerCase();
+      const art = filterArtist.value;
+      const st = document.getElementById('filter-status').value;
+      const rows = laguData.filter(l => {
+        const okQ = l.title.toLowerCase().includes(q) || l.artist.toLowerCase().includes(q);
+        const okA = art === 'all' || l.artist === art;
+        const okS = st === 'all' || l.status === st;
+        return okQ && okA && okS;
+      });
+      document.getElementById('count-lagu').textContent = `${rows.length}/${laguData.length} lagu`;
+      const tbody = document.getElementById('tbody-lagu');
+      if (!rows.length) {
+        tbody.innerHTML = '<tr><td colspan="6" class="empty-state">Tidak ada lagu yang cocok.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = rows.map(l => {
+        const ok = l.status === 'Selesai';
+        return `
+          <tr>
+            <td class="center mono-id">${l.no}</td>
+            <td style="font-weight:600;">${l.artist}</td>
+            <td>${l.title}</td>
+            <td class="center"><span class="badge ${ok ? 'ok' : 'miss'}">${l.status}</span></td>
+            <td>${l.note ? `<span class="note-miss">${l.note}</span>` : '<span class="muted">—</span>'}</td>
+            <td class="center">${l.url ? `<a class="link-pill" href="${l.url}" target="_blank" rel="noopener noreferrer">Buka Chord ↗</a>` : '<span class="muted">—</span>'}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    searchRingkasan.addEventListener('input', renderRingkasan);
+    filterRingkasanStatus.addEventListener('change', renderRingkasan);
+    document.getElementById('search-selesai').addEventListener('input', renderSelesai);
+    document.getElementById('filter-selesai-link').addEventListener('change', renderSelesai);
+    document.getElementById('search-belum').addEventListener('input', renderBelum);
+    document.getElementById('search-tdkketemu').addEventListener('input', renderTdkKetemu);
+    document.getElementById('search-lagu').addEventListener('input', renderLagu);
+    filterArtist.addEventListener('change', renderLagu);
+    document.getElementById('filter-status').addEventListener('change', renderLagu);
+
+    renderRingkasan();
+    renderSelesai();
+    renderBelum();
+    renderTdkKetemu();
+    renderLagu();
+  </script>
+</body>
+</html>
